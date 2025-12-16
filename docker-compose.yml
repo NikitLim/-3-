@@ -1,41 +1,79 @@
-version: '3.8'
+version: "3.8"
+
 services:
   origin:
-    image: cdn-origin
-    networks: [cdn]
+    image: cdn-origin:latest
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+    networks:
+      - cdn
 
   edge1:
-    image: cdn-edge
-    networks: [cdn]
-    depends_on: [origin]
+    image: cdn-edge:latest
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+    depends_on:
+      - origin
+    networks:
+      - cdn
 
   edge2:
-    image: cdn-edge
-    networks: [cdn]
-    depends_on: [origin]
+    image: cdn-edge:latest
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+    depends_on:
+      - origin
+    networks:
+      - cdn
 
   load-balancer:
-    image: cdn-balancer
-    ports: ["80:80"]
-    networks: [cdn]
-    depends_on: [edge1, edge2]
+    image: cdn-balancer:latest
+    ports:
+      - "8080:80"
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+    depends_on:
+      - edge1
+      - edge2
+    networks:
+      - cdn
 
   prometheus:
-    image: prom/prometheus
+    image: prom/prometheus:latest
     volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
-    ports: ["9090:9090"]
-    networks: [cdn]
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    deploy:
+      replicas: 1
+    networks:
+      - cdn
 
   grafana:
-    image: grafana/grafana
-    ports: ["3000:3000"]
-    networks: [cdn]
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    deploy:
+      replicas: 1
+    networks:
+      - cdn
 
   node-exporter:
-    image: prom/node-exporter
-    ports: ["9100:9100"]
-    networks: [cdn]
+    image: prom/node-exporter:latest
+    deploy:
+      mode: global
+    ports:
+      - "9100:9100"
+    networks:
+      - cdn
 
 networks:
   cdn:
