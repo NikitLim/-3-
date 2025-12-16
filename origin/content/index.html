@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CDN Project</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>Content Delivery Network</h1>
+    <p>Учебный проект по настройке и администрированию CDN</p>
+</header>
+
+<section class="about">
+    <h2>О проекте</h2>
+    <p>
+        Данный проект демонстрирует работу системы доставки контента (CDN),
+        реализованной с использованием Docker, Docker Swarm и Nginx.
+        Контент кэшируется на edge-серверах, балансируется и мониторится
+        с помощью Prometheus и Grafana.
+    </p>
+</section>
+
+<section class="services">
+    <h2>Компоненты системы</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Origin Server</h3>
+            <p>Хранит оригинальный статический контент</p>
+        </div>
+
+        <div class="card">
+            <h3>Edge Servers</h3>
+            <p>Кэшируют данные и ускоряют доставку пользователю</p>
+        </div>
+
+        <div class="card">
+            <h3>Load Balancer</h3>
+            <p>Распределяет запросы между edge-серверами</p>
+        </div>
+
+        <div class="card">
+            <h3>Monitoring</h3>
+            <p>Prometheus + Grafana для анализа метрик</p>
+        </div>
+    </div>
+</section>
+
+<section class="metrics">
+    <h2>Мониторинг и метрики</h2>
+    <ul>
+        <li>Загрузка CPU</li>
+        <li>Использование памяти</li>
+        <li>Сетевой трафик</li>
+        <li>Hit / Miss кэширования</li>
+    </ul>
+</section>
+
+<footer class="footer">
+    <p>Курсовая работа · CDN · Docker · 2025</p>
+</footer>
+
+</body>
+</html>
